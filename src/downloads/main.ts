@@ -194,7 +194,7 @@ const handlers = {
 function draw(): void {
   renderHeader({ page: 'downloads', account: accountView(draw) });
   app.replaceChildren();
-  app.appendChild(el('h2', 'page-title', 'Downloads'));
+  app.appendChild(el('h2', 'page-title', 'RestedXP for WoW Forever'));
 
   const state = sessionState();
   if (state === 'checking') {
@@ -240,9 +240,9 @@ function drawSignedIn(): void {
   }
 
   if (me.isOwner) {
-    app.appendChild(el('p', 'dl-lead', 'You are the owner. The cards below are what an approved person sees; your tools are underneath.'));
+    app.appendChild(el('p', 'dl-lead', 'Download the addon and follow the steps below. Owner tools are at the bottom of the page.'));
   } else {
-    app.appendChild(el('p', 'dl-lead', 'Everything published for people the owner has approved. Each download is logged with your Discord id.'));
+    app.appendChild(el('p', 'dl-lead', 'Download the addon and follow the steps below. Each download is logged with your Discord ID.'));
   }
 
   if (packagesState === 'loading' || packagesState === 'idle') {

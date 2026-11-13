@@ -125,3 +125,30 @@
   .dl-facts { grid-template-columns: 1fr; gap: 0; }
   .dl-facts dt { margin-top: 6px; }
 }
+
+/* RestedXP download and installation */
+.dl-wrap { max-width: 1050px; }
+.dl-cards { display: block; }
+.dl-card { border-color: #67562e; overflow: hidden; background: linear-gradient(145deg, #25221c, #14171c 48%); box-shadow: 0 18px 50px #0006; }
+.dl-card .panel__head { padding: 22px 26px; gap: 10px; border-bottom: 1px solid #665532; }
+.dl-card__title { flex: 1 1 100%; font-size: clamp(22px, 4vw, 30px); line-height: 1.2; }
+.dl-card .panel__body { padding: 24px 26px 28px; gap: 16px; }
+.dl-card__desc { max-width: 72ch; line-height: 1.65; font-size: 15px; }
+.dl-actions { margin: 0; padding: 18px 20px; border: 1px solid #62532f; background: #d8ae4510; border-radius: 8px; }
+.dl-actions .btn--gold { padding: 12px 24px; font-size: 15px; font-weight: 700; }
+.dl-actions__hint { flex-basis: auto; margin-left: 8px; }
+.dl-install { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 22px; }
+.dl-install__eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .14em; font-weight: 700; margin: 0 0 6px; }
+.dl-install__title { font-family: var(--font-display); color: var(--ink); font-size: 23px; margin: 0 0 15px; }
+.dl-install__steps { list-style: none; counter-reset: install; display: grid; gap: 10px; padding: 0; margin: 14px 0; }
+.dl-install__steps li { counter-increment: install; display: grid; grid-template-columns: 34px 1fr; align-items: start; gap: 13px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 7px; background: #ffffff06; color: var(--ink); line-height: 1.55; overflow-wrap: anywhere; }
+.dl-install__steps li::before { content: counter(install); display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #8d7138; border-radius: 50%; color: var(--gold); font-weight: 700; }
+.dl-install__note { color: var(--ink2); line-height: 1.55; margin: 12px 0; overflow-wrap: anywhere; }
+.dl-fold { padding: 10px 0; border-top: 1px solid var(--line); }
+.dl-fold summary { font-size: 14px; font-weight: 600; }
+@media (max-width: 640px) {
+  .dl-card .panel__head, .dl-card .panel__body { padding-left: 16px; padding-right: 16px; }
+  .dl-actions { align-items: stretch; flex-direction: column; }
+  .dl-actions .btn--gold { text-align: center; }
+  .dl-actions__hint { margin-left: 0; }
+}

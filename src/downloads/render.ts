@@ -45,7 +45,7 @@ export function renderSignedOut(onSignIn: () => void): HTMLElement[] {
   const lead = el(
     'p',
     'dl-lead',
-    'Addons and guide packages for WoW Forever, shared with people the owner has approved. Sign in with Discord to ask for access. The sign-in asks only who you are, and the site keeps no Discord token.',
+    'Download RestedXP for WoW Forever. Sign in with Discord and request access to get the addon and guide.',
   );
   const row = el('div', 'dl-signin');
   row.appendChild(button('Sign in with Discord', onSignIn, 'btn btn--gold'));
@@ -117,6 +117,27 @@ function downloadLink(release: Release, label = 'Download'): HTMLAnchorElement {
   return a;
 }
 
+function installGuide(text: string): HTMLElement {
+  const section = el('section', 'dl-install');
+  section.appendChild(el('p', 'dl-install__eyebrow', 'GET STARTED'));
+  section.appendChild(el('h3', 'dl-install__title', 'How to install'));
+  const lines = text.split(/\r?\n/);
+  let list: HTMLOListElement | null = null;
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    const step = line.match(/^\d+\.\s+(.+)$/);
+    if (step) {
+      if (!list) { list = document.createElement('ol'); list.className = 'dl-install__steps'; section.appendChild(list); }
+      list.appendChild(el('li', undefined, step[1]));
+    } else {
+      list = null;
+      section.appendChild(el('p', 'dl-install__note', line));
+    }
+  }
+  return section;
+}
+
 /** One package: its latest release in full, the rest folded. */
 export function renderCard(pkg: Package): HTMLElement {
   const card = el('section', 'panel dl-card');
@@ -131,11 +152,19 @@ export function renderCard(pkg: Package): HTMLElement {
 
   const body = el('div', 'panel__body');
   body.appendChild(el('p', 'dl-card__desc', pkg.description));
+  const actions = el('div', 'dl-actions');
+  if (lead?.file) {
+    actions.appendChild(downloadLink(lead, 'Download RestedXP'));
+    actions.appendChild(el('p', 'dl-actions__hint', `${lead.version} · ${formatBytes(lead.file.sizeBytes)} · Sign in and approval required`));
+  } else {
+    actions.appendChild(el('p', 'dl-actions__hint', 'No file has been uploaded for this release yet.'));
+  }
+  body.appendChild(actions);
+  if (pkg.installInstructions) body.appendChild(installGuide(pkg.installInstructions));
   if (lead) {
-    body.appendChild(facts(lead));
+    body.appendChild(fold('Version details', facts(lead)));
     if (lead.changelog) body.appendChild(fold(`What changed in ${lead.version}`, pre(lead.changelog)));
   }
-  if (pkg.installInstructions) body.appendChild(fold('How to install', pre(pkg.installInstructions)));
 
   const older = lead ? otherReleases(pkg, lead) : [];
   if (older.length) {
@@ -156,16 +185,6 @@ export function renderCard(pkg: Package): HTMLElement {
     body.appendChild(fold(`${older.length} older ${older.length === 1 ? 'version' : 'versions'}`, list));
   }
 
-  const actions = el('div', 'dl-actions');
-  if (lead?.file) {
-    actions.appendChild(downloadLink(lead));
-    actions.appendChild(
-      el('p', 'dl-actions__hint', 'The link works only while you are signed in and approved. Check the SHA-256 after saving if you want to be sure of the file.'),
-    );
-  } else {
-    actions.appendChild(el('p', 'dl-actions__hint', 'No file has been uploaded for this release yet.'));
-  }
-  body.appendChild(actions);
   card.appendChild(body);
   return card;
 }
